@@ -415,6 +415,74 @@ html[data-theme=dark] #theme svg{transform:rotate(180deg)}
 </head>
 <body>
 <div class="wrap">
+<style>
+/* yellow primary */
+:root:root:root:root:root:root{--brand:#ffc400;--pop:#ffc400;--on:#231a00;--brand-ink:#806000}
+@media(prefers-color-scheme:dark){:root:root:root:root:root:root:not([data-theme="light"]){--brand-ink:#ffd23f}}
+:root:root:root:root:root:root[data-theme="dark"]{--brand-ink:#ffd23f}
+nav b,.ft-logo,.tabs button.cur,#app .card .sv.is{color:var(--brand-ink)}
+nav b::before,.ft-logo::before{background:#ffc400}
+.navsearch .sx svg{stroke:var(--on)}
+.rcard .go,.mbar .go,dialog .go{background:var(--brand);color:var(--on)}
+#app .biz{background:#ffc400;color:#231a00}
+#app .biz h2,#app .biz p{color:#231a00}
+#app .biz button{background:#231a00;color:#fff;border-color:#231a00}
+button:focus-visible{outline-color:var(--brand-ink)}
+/* search */
+.find{display:block;width:100%;max-width:420px;margin:0 0 16px;padding:12px 18px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.stall[hidden],.shopgrid .card[hidden],.nores[hidden]{display:none!important}
+.socs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.socs a{padding:9px 16px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.socs a:hover{border-color:var(--brand)}
+.socform{display:grid;gap:12px;padding:20px;max-width:520px}
+.sicons{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.sicons a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink);background:var(--bg)}
+.sicons a:hover{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.sicons a svg,.stall .sicons svg{width:18px;height:18px}
+/* shop screen */
+.shoptop{margin:18px 0 8px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.shoptop h1{margin:0 0 6px;font-size:clamp(28px,5vw,40px)}.shoptop p{margin:2px 0}
+.bar2{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}.bar2 .go{padding:11px 22px;border-radius:99px}
+.bar2 .socs,.bar2 .sicons{margin:0}.bar2>p{margin:0;font-size:12px}
+.sicons a{padding:0;line-height:0}.sicons a svg{display:block;margin:auto}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:40vh;overflow-y:auto;margin:10px 0}
+.msg{max-width:80%;padding:9px 13px;border-radius:16px;background:var(--card);align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--brand);color:var(--on)}
+.quick{display:flex;flex-wrap:wrap;gap:6px}.quick button{font-size:13px}
+.send{display:flex;gap:8px;margin:10px 0}.send input{flex:1;min-width:0;margin:0}.send button{flex:none;width:auto}
+#cp{position:fixed;top:0;bottom:0;right:0;width:380px;z-index:100;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-left:1px solid var(--line);box-shadow:-12px 0 32px #0000001f;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+#cp header{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+#cp header button{width:38px;height:38px;padding:0;border-radius:50%;flex:none}
+#cp header b,#cp header .m{display:block}#cp header .m{font-size:12px}
+#cp .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--brand);color:var(--on);font-weight:800}
+#cp .chat{flex:1;max-height:none;margin:0;padding:14px}
+#cp .quick{padding:0 14px;flex-wrap:nowrap;overflow-x:auto}#cp .quick button{flex:none;border-radius:99px}
+#cp .send{margin:0;padding:12px 14px}#cp .send input{border-radius:99px;font-size:16px}#cp .send button{border-radius:99px;padding:10px 18px}
+.msg small{display:block;font-size:11px;opacity:.65;margin-top:3px}.msg.me small{text-align:right}
+.hello{margin:auto;text-align:center}
+@media(min-width:1000px){body.chatopen{padding-right:380px}}
+@media(max-width:700px){#cp{left:0;width:auto;border:0}body.chatopen{overflow:hidden}}
+.pic,.g,.stall .sign{position:relative;overflow:hidden}
+#app img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#app img.ph~.em{display:none}
+#app .pic .sv,#app .pic .bd{z-index:2}
+/* full-width desktop */
+@media(min-width:701px){.wrap{max-width:none;padding-left:clamp(18px,3vw,48px);padding-right:clamp(18px,3vw,48px)}}
+@media(min-width:1300px){#app .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.gal{grid-template-rows:260px 260px}}
+/* partner shop slider */
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 12px}
+.track .stall{flex:0 0 min(270px,78%);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 18px 18px;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink)}
+.stall:hover{border-color:var(--brand)}
+.stall .awn{align-self:stretch;height:46px;margin:0 -18px;background:repeating-linear-gradient(90deg,#ffc400 0 30px,#fff1b8 30px 60px);-webkit-mask:radial-gradient(15px at 15px 31px,#000 98%,#0000) 0 0/30px 100%,linear-gradient(#000 0 0) top/100% 31px no-repeat;mask:radial-gradient(15px at 15px 31px,#000 98%,#0000) 0 0/30px 100%,linear-gradient(#000 0 0) top/100% 31px no-repeat}
+.stall .sign{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--card);margin:8px 0 4px}
+.stall .sign svg{width:32px;height:32px}
+.stall b{font-size:17px}.stall .m{font-size:13px;margin:0}
+.stall .meta{display:flex;gap:14px;font-size:13px;margin-top:6px}
+.stall{cursor:pointer}
+.stall .visit{border:0;font:inherit;cursor:pointer;align-self:stretch;margin-top:auto;padding:11px;border-radius:99px;background:var(--brand);color:var(--on);font-weight:700}
+.arrows{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+.arrows button{width:42px;height:42px;padding:0;border-radius:50%;font-size:22px;line-height:1}
+</style>
 <nav><b data-go="home">Eventa</b><button class="navsearch" data-sd aria-label="Search"><span id="ns1">Anywhere</span><i></i><span id="ns2" class="d2">Any date</span><span class="sx"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 4 4"/></svg></span></button><span class="sp"></span><button class="hostbtn" data-list>List your business</button><button id="lang" aria-label="Change language">FIL</button><button id="theme" aria-label="Switch light or dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><span id="acct"></span></nav>
 <main id="app"></main>
 <footer class="ft"><div class="ft-top"><div class="ft-brand"><b class="ft-logo">Eventa</b><p>Venues, equipment and services for every celebration.</p><p class="m">123 Sample Street, Demo City<br>hello@example.com<br>0000 000 0000</p></div><div class="ft-col"><h4>Explore</h4><button class="fl" data-go="browse" data-cat="Places">Places</button><button class="fl" data-go="browse" data-cat="Equipment">Equipment</button><button class="fl" data-go="browse" data-cat="Services">Services</button><button class="fl" data-go="browse" data-cat="Saved">Saved listings</button></div><div class="ft-col"><h4>Popular cities</h4><button class="fl" data-qc="Cebu City">Cebu City</button><button class="fl" data-qc="Mandaue">Mandaue</button><button class="fl" data-qc="Lapu-Lapu">Lapu-Lapu</button><button class="fl" data-qc="Tagbilaran">Tagbilaran</button><button class="fl" data-qc="Dumaguete">Dumaguete</button></div><div class="ft-col"><h4>Partners</h4><button class="fl" data-list>Become a partner</button><button class="fl" data-signin="business">Partner sign in</button></div><div class="ft-col"><h4>Support</h4><button class="fl" data-demo>Help centre</button><button class="fl" data-demo>Contact</button><button class="fl" data-demo>Terms</button><button class="fl" data-demo>Privacy</button></div></div><div class="ft-bot"><p class="m">© 2026 Eventa Demo Co. <span>Demo only: company details, listings, sign-ins and payments are not real.</span></p><div class="ft-r"><span class="m">₱ PHP</span><button class="so" data-demo aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></button><button class="so" data-demo aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></button><button class="so" data-demo aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button><button class="sm" data-top><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Back to top</span></button></div></div></footer>
@@ -438,7 +506,10 @@ const persist=()=>{try{localStorage.setItem("eventa-demo-3",JSON.stringify(S))}c
 let view="home",cat="All",q="",loc="",pmin=0,pmax=0,mr=0,shop="",item=0,pcat="All",bsec="overview",dt="",so="rec",user="",prov="",role="client",pr="client",tab="all",cur,curI;
 const vr=v=>{const a=S.r.filter(x=>x.v===v),k=a.length;return{n:k,a:k?a.reduce((s,x)=>s+x.s,0)/k:0}},rate=x=>{const v=vr(x.v);return v.n?v.a:x.r},star=x=>{const r=rate(x);return r?"★ "+r.toFixed(1):"New"},stars=s=>"★".repeat(s)+"☆".repeat(5-s),free=(i,d)=>!S.b.some(b=>b.l===i&&b.d===d&&b.st==="confirmed");
 const hue=(x,i)=>({Places:150,Equipment:215,Services:345}[x.c]+(i*13)%40);
-const card=(x,i)=>{const r=rate(x),sv=S.f.includes(i);return `<div class="card"><div class="pic" data-item="${i}" style="--h:${hue(x,i)}"><span class="em">${ic(x.k)}</span>${r>=4.8?'<span class="bd">Top rated</span>':""}<button class="sv ${sv?"is":""}" data-fav="${i}" aria-pressed="${sv}" aria-label="Save">${ic("heart")}</button></div><div class="info" data-item="${i}"><div class="hd"><b>${x.l}</b><span class="rs"><span class="stars">★</span> ${r?r.toFixed(1):"New"}</span></div><p class="m">${x.n}</p><p class="m"><button class="lnk" data-shop="${x.v}">${x.v}</button></p><p class="pr1"><b>${peso(x.p)}</b> per ${x.u}</p></div></div>`};
+// Demo photos from Unsplash. Swap these for partners' own photos later.
+const PH={garden:"1464366400600-7168b8af9bc3",hall:"1519167758481-83f550bb49b3",beach:"1507525428034-b723cf961d3e",lights:"1519741497674-611481863552",tent:"1478146896981-b80fe463b330",speaker:"1545454675-3531b543be5d",screen:"1492684223066-81342ee5ff30",camera:"1516035069371-29a1b244cc32",mic:"1475721027785-f74eccf877e2",food:"1555244162-803834f70033",bar:"1514362545857-3bc16c4c7d1b",box:"1511795409834-ef04bbd61622",bell:"1530103862676-de8c9debad1d"};
+const photo=(k,w=600)=>`<img class="ph" src="https://images.unsplash.com/photo-${PH[k]||PH.box}?auto=format&fit=crop&w=${w}&q=70" alt="" loading="lazy" onerror="this.remove()">`;
+const card=(x,i)=>{const r=rate(x),sv=S.f.includes(i);return `<div class="card"><div class="pic" data-item="${i}" style="--h:${hue(x,i)}">${photo(x.k)}<span class="em">${ic(x.k)}</span>${r>=4.8?'<span class="bd">Top rated</span>':""}<button class="sv ${sv?"is":""}" data-fav="${i}" aria-pressed="${sv}" aria-label="Save">${ic("heart")}</button></div><div class="info" data-item="${i}"><div class="hd"><b>${x.l}</b><span class="rs"><span class="stars">★</span> ${r?r.toFixed(1):"New"}</span></div><p class="m">${x.n}</p><p class="m"><button class="lnk" data-shop="${x.v}">${x.v}</button></p><p class="pr1"><b>${peso(x.p)}</b> per ${x.u}</p></div></div>`};
 const CATS=[["All","all"],["Places","hall"],["Equipment","box"],["Services","bell"],["Saved","heart"]],EX={Places:["garden","hall","beach","lights"],Equipment:["tent","speaker","lights","screen"],Services:["camera","mic","food","bar"]};
 const catStrip=(home,extra)=>`<div class="catbar"><div class="cats">${CATS.map(c=>`<button ${home?`data-go="browse" data-cat="${c[0]}"`:`data-c="${c[0]}"`} class="${!home&&c[0]===cat?"on":""}"><span class="ci">${ic(c[1])}</span>${c[0]}</button>`).join("")}</div>${extra||""}</div>`;
 const navs=()=>{$("ns1").textContent=loc||"Anywhere";$("ns2").textContent=dt?fmt(dt):"Any date"};
@@ -452,22 +523,43 @@ function clientDash(){
 const mine=S.b.filter(b=>b.by===user),ok=mine.filter(b=>b.st==="confirmed"),P=b=>S.l[b.l].p;
 const rows=mine.filter(b=>tab==="all"||(tab==="closed"?b.st==="declined"||b.st==="cancelled":b.st===tab)).sort((a,b)=>a.d<b.d?-1:1);
 return `<h2>My bookings</h2><p class="m">Signed in with ${prov}</p><div class="kpis">${kpi(ok.filter(b=>b.d>=today).length,"Upcoming events")}${kpi(mine.filter(b=>b.st==="pending").length,"Waiting for approval")}${kpi(peso(ok.reduce((s,b)=>s+P(b),0)),"Confirmed total")}</div><div class="row">${[["all","All"],["pending","Pending"],["confirmed","Confirmed"],["closed","Closed"]].map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?"on":""}">${t[1]}</button>`).join("")}</div><div class="panel">${rows.map(b=>{const x=S.l[b.l];return `<div class="brow"><span class="ic">${ic(x.k)}</span><div><b>${x.n}</b><div class="m">${x.v}, ${x.l}</div></div><div class="end"><b>${peso(x.p)}</b><div class="m">${fmt(b.d)}</div></div><div class="acts">${pill(b.st)}${(b.st==="pending"||b.st==="confirmed")&&b.d>=today?`<button class="sm" data-cx="${b.id}">Cancel booking</button>`:""}</div></div>`}).join("")||`<p class="m empty">No bookings yet. Browse rentals to make one.</p>`}</div><p class="row"><button class="go" data-go="browse">Browse rentals</button><button data-sw>View as business</button><button data-out>Sign out</button></p>`}
-const BS=[["overview","Overview","all"],["requests","Booking requests","inbox"],["listings","Listings","list"],["reviews","Reviews","star"],["earnings","Earnings","coin"]];
+const BS=[["overview","Overview","all"],["requests","Booking requests","inbox"],["listings","Listings","list"],["reviews","Reviews","star"],["earnings","Earnings","coin"],["links","Shop links","list"],["chat","Messages","inbox"]];
 const reviewRow=rv=>`<div class="rev"><div class="acts"><b>${rv.n}</b><span class="stars">${stars(rv.s)}</span><span class="m">${fmt(rv.d)}</span></div><p>${rv.t}</p></div>`;
 const filterHTML=()=>`<h3>Filters</h3><label>Location<select id="loc"><option value="">All locations</option>${opts(CITIES,loc)}</select></label><div class="fl"><span>Price range</span><div class="pr"><input id="pmin" type="number" min="0" step="500" placeholder="Min" aria-label="Minimum price" value="${pmin||""}"><input id="pmax" type="number" min="0" step="500" placeholder="Max" aria-label="Maximum price" value="${pmax||""}"></div></div><label>Minimum rating<select id="mr">${[[0,"Any rating"],[4,"4.0 and up"],[4.5,"4.5 and up"],[4.8,"4.8 and up"]].map(r=>`<option value="${r[0]}" ${r[0]===mr?"selected":""}>${r[1]}</option>`).join("")}</select></label><label>Available on<input id="dt" type="date" min="${today}" value="${dt}"></label><label>Sort by<select id="so">${[["rec","Recommended"],["lo","Price, low to high"],["hi","Price, high to low"],["rt","Top rated"]].map(s=>`<option value="${s[0]}" ${s[0]===so?"selected":""}>${s[1]}</option>`).join("")}</select></label><div class="two2"><button data-clear>Clear all</button><button class="go" id="fshow" data-x></button></div>`;
 const openF=()=>{show(filterHTML());upd()};
 const partners=()=>{
 const A=S.l.filter(x=>x.on),all=[...new Set(A.map(x=>x.v))].map(v=>{const L=A.filter(x=>x.v===v);return{v,r:vr(v),L,cs:[...new Set(L.map(x=>x.c))],ct:[...new Set(L.map(x=>x.l))],from:Math.min(...L.map(x=>x.p)),k:L[0].k,h:hue(L[0],S.l.indexOf(L[0]))}}),rs=all.filter(p=>p.r.n),shown=all.filter(p=>pcat==="All"||p.cs.includes(pcat));
-return `<section class="psec"><div class="phead"><div><h2>Our partners</h2><p class="m">Local vendors behind every listing on Eventa.</p></div><button class="sm" data-list>Become a partner</button></div><div class="pstats"><div><b>${all.length}</b><span>Partners</span></div><div><b>${A.length}</b><span>Listings</span></div><div><b>${new Set(A.map(x=>x.l)).size}</b><span>Cities</span></div><div><b>${rs.length?"★ "+(rs.reduce((t,p)=>t+p.r.a,0)/rs.length).toFixed(1):"New"}</b><span>Average rating</span></div></div><div class="ptabs">${["All","Places","Equipment","Services"].map(c=>`<button data-pc="${c}" class="${c===pcat?"on":""}">${c}</button>`).join("")}</div><div class="pgrid">${shown.map(p=>`<button class="pc" data-shop="${p.v}"><span class="top"><span class="pa" style="--h:${p.h}">${ic(p.k)}</span><span><b>${p.v}</b><span class="m">${p.cs.join(", ")}</span></span></span><span class="pm"><span><span class="stars">★</span> ${p.r.n?p.r.a.toFixed(1)+" ("+p.r.n+")":"New"}</span><span>${p.L.length} listing${p.L.length===1?"":"s"}</span></span><span class="pf"><span class="m ct">${p.ct.join(", ")}</span><span><span class="m">From</span> <b>${peso(p.from)}</b></span></span></button>`).join("")}</div><p class="m">Fictional partner names.</p></section>`};
+return `<section class="psec"><div class="phead"><div><h2>Our partners</h2><p class="m">Local vendors behind every listing on Eventa.</p></div><button class="sm" data-list>Become a partner</button></div><div class="pstats"><div><b>${all.length}</b><span>Partners</span></div><div><b>${A.length}</b><span>Listings</span></div><div><b>${new Set(A.map(x=>x.l)).size}</b><span>Cities</span></div><div><b>${rs.length?"★ "+(rs.reduce((t,p)=>t+p.r.a,0)/rs.length).toFixed(1):"New"}</b><span>Average rating</span></div></div><div class="ptabs">${["All","Places","Equipment","Services"].map(c=>`<button data-pc="${c}" class="${c===pcat?"on":""}">${c}</button>`).join("")}</div><input type="search" class="find" data-find="p" placeholder="Search partners, services or city" aria-label="Search partners, services or city"><p class="m nores" hidden>No matches. Try another word.</p><div class="slider"><div class="track" tabindex="0">${shown.map(p=>`<div class="stall" data-shop="${p.v}" data-k="${[p.v,...p.cs,...p.ct,...p.L.map(x=>x.n)].join(" ")}"><span class="awn"></span><span class="sign">${photo(p.k,160)}<span class="em">${ic(p.k)}</span></span><b>${p.v}</b><span class="m">${p.cs.join(", ")}</span><span class="m">${p.ct.join(", ")}</span><span class="meta"><span><span class="stars">★</span> ${p.r.n?p.r.a.toFixed(1)+" ("+p.r.n+")":"New"}</span><span>${p.L.length} listing${p.L.length===1?"":"s"}</span></span>${socIcons(p.v)}<button class="visit" data-shop="${p.v}">Visit shop</button></div>`).join("")}</div><div class="arrows"><button data-slide="-1" aria-label="Previous partners">‹</button><button data-slide="1" aria-label="Next partners">›</button></div></div><p class="m">Fictional partner names.</p></section>`};
 function homePage(){
 const A=S.l.map((x,i)=>[x,i]).filter(a=>a[0].on),rails=[["Top rated",A.slice().sort((a,b)=>rate(b[0])-rate(a[0])).slice(0,8),'data-go="browse"']].concat(CITIES.map(c=>["Popular in "+c,A.filter(a=>a[0].l===c),`data-qc="${c}"`])).filter(r=>r[1].length>1);
 return catStrip(1)+rails.map(r=>`<section class="rs0"><div class="rh"><h2>${r[0]}</h2><button class="sm" ${r[2]}>Show all</button></div><div class="rail">${r[1].map(a=>card(a[0],a[1])).join("")}</div></section>`).join("")+`<section class="biz"><h2>Own a rental business?</h2><p>List up to 5 items free, or unlimited for ₱499 a month (sample price).</p><button data-list>List your business</button></section><h2>How booking works</h2><ol><li>Pick a listing and your event date.</li><li>Send a request as a guest or signed in.</li><li>The vendor approves it and confirms payment.</li></ol>${partners()}`}
 function itemPage(){
 const x=S.l[item],i=item,v=vr(x.v),R=S.r.filter(y=>y.v===x.v).sort((a,b)=>a.d<b.d?1:-1),h=hue(x,i),n2=S.l.filter(y=>y.v===x.v&&y.on).length,more=S.l.map((y,j)=>[y,j]).filter(a=>a[0].v===x.v&&a[1]!==i&&a[0].on).slice(0,4),sv=S.f.includes(i),ok=dt?free(i,dt):null;
-return `<div class="itempage"><button class="sm" data-go="browse">Back to browse</button><h1 class="ih">${x.n}</h1><div class="irow"><span><b><span class="stars">★</span> ${v.n?v.a.toFixed(1):"New"}</b> <span class="m">from ${v.n} review${v.n===1?"":"s"}</span></span><span class="m">${x.l}</span><button class="sm" data-fav="${i}">${sv?"Saved":"Save"}</button></div><div class="gal">${[x.k,...EX[x.c]].map((e,k)=>`<div class="g g${k}" style="--h:${(h+k*16)%360}"><span class="em">${ic(e)}</span></div>`).join("")}</div><div class="idet"><div><div class="host"><span class="ic big2">${ic(x.k)}</span><div><b>Offered by ${x.v}</b><div class="m">${n2} active listing${n2===1?"":"s"}</div></div><button class="sm" data-shop="${x.v}">Visit shop</button></div><h3 class="sec">About this listing</h3><p class="about">${x.n} in ${x.l}, offered by ${x.v}. It is booked per ${x.u}. Send a request with your event date and the vendor will confirm it.</p><h3 class="sec">Good to know</h3><div class="gk"><span>${ic("cal")}</span><div><b>Booked per ${x.u}</b><div class="m">Pick your event date to check availability.</div></div></div><div class="gk"><span>${ic("check")}</span><div><b>The vendor approves each request</b><div class="m">Nothing is final until they confirm.</div></div></div><div class="gk"><span>${ic("undo")}</span><div><b>Cancel from your dashboard</b><div class="m">Pending and upcoming bookings can be cancelled before the date.</div></div></div><h3 class="sec">Reviews</h3>${v.n?`<p><span class="stars">${stars(Math.round(v.a))}</span> ${v.a.toFixed(1)} from ${v.n} review${v.n===1?"":"s"}</p>`:""}<div class="revg">${R.map(reviewRow).join("")||'<p class="m">No reviews yet. Be the first to write one.</p>'}</div><p class="row"><button data-wr>Write a review</button></p>${more.length?`<h3 class="sec">More from ${x.v}</h3><div class="grid">${more.map(a=>card(a[0],a[1])).join("")}</div>`:""}</div><aside class="rcard"><div class="rp"><b>${peso(x.p)}</b> <span class="m">per ${x.u}</span></div><label>Event date<input id="idt" type="date" min="${today}" value="${dt}"></label><p id="iav" class="iav ${ok===null?"":ok?"ok":"bad"}">${ok===null?"":ok?"Available":"Already booked"}</p><button class="go" data-b="${i}">Request to book</button><p class="m small">You won’t be charged yet. The vendor approves each request first.</p></aside></div><div class="mbar"><span><b>${peso(x.p)}</b> per ${x.u}</span><button class="go" data-b="${i}">Request to book</button></div></div>`}
+return `<div class="itempage"><button class="sm" data-go="browse">Back to browse</button><h1 class="ih">${x.n}</h1><div class="irow"><span><b><span class="stars">★</span> ${v.n?v.a.toFixed(1):"New"}</b> <span class="m">from ${v.n} review${v.n===1?"":"s"}</span></span><span class="m">${x.l}</span><button class="sm" data-fav="${i}">${sv?"Saved":"Save"}</button></div><div class="gal">${[x.k,...EX[x.c]].map((e,k)=>`<div class="g g${k}" style="--h:${(h+k*16)%360}">${photo(e,k?600:1200)}<span class="em">${ic(e)}</span></div>`).join("")}</div><div class="idet"><div><div class="host"><span class="ic big2">${ic(x.k)}</span><div><b>Offered by ${x.v}</b><div class="m">${n2} active listing${n2===1?"":"s"}</div></div><button class="sm" data-shop="${x.v}">Visit shop</button></div><h3 class="sec">About this listing</h3><p class="about">${x.n} in ${x.l}, offered by ${x.v}. It is booked per ${x.u}. Send a request with your event date and the vendor will confirm it.</p><h3 class="sec">Good to know</h3><div class="gk"><span>${ic("cal")}</span><div><b>Booked per ${x.u}</b><div class="m">Pick your event date to check availability.</div></div></div><div class="gk"><span>${ic("check")}</span><div><b>The vendor approves each request</b><div class="m">Nothing is final until they confirm.</div></div></div><div class="gk"><span>${ic("undo")}</span><div><b>Cancel from your dashboard</b><div class="m">Pending and upcoming bookings can be cancelled before the date.</div></div></div><h3 class="sec" id="shoprevs">Reviews</h3>${v.n?`<p><span class="stars">${stars(Math.round(v.a))}</span> ${v.a.toFixed(1)} from ${v.n} review${v.n===1?"":"s"}</p>`:""}<div class="revg">${R.map(reviewRow).join("")||'<p class="m">No reviews yet. Be the first to write one.</p>'}</div><p class="row"><button data-wr>Write a review</button></p>${more.length?`<h3 class="sec">More from ${x.v}</h3><div class="grid">${more.map(a=>card(a[0],a[1])).join("")}</div>`:""}</div><aside class="rcard"><div class="rp"><b>${peso(x.p)}</b> <span class="m">per ${x.u}</span></div><label>Event date<input id="idt" type="date" min="${today}" value="${dt}"></label><p id="iav" class="iav ${ok===null?"":ok?"ok":"bad"}">${ok===null?"":ok?"Available":"Already booked"}</p><button class="go" data-b="${i}">Request to book</button><p class="m small">You won’t be charged yet. The vendor approves each request first.</p></aside></div><div class="mbar"><span><b>${peso(x.p)}</b> per ${x.u}</span><button class="go" data-b="${i}">Request to book</button></div></div>`}
+const SOC=[["web","Website"],["fb","Facebook"],["ig","Instagram"],["tt","TikTok"],["yt","YouTube"]];
+const slug=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const links=v=>(S.so||{})[v]||{web:"https://example.com/"+slug(v),fb:"https://example.com/facebook/"+slug(v),ig:"https://example.com/instagram/"+slug(v)};
+const attr=u=>u.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const cleanUrl=t=>{t=t.trim();if(!t)return"";try{const u=new URL(/^[a-z][a-z0-9+.-]*:/i.test(t)?t:"https://"+t);return/^https?:$/.test(u.protocol)&&u.hostname.includes(".")?u.href:null}catch(e){return null}};
+const SI={web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',fb:'<path d="M15 4h-2a3 3 0 0 0-3 3v13M7 11h7"/>',ig:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><path d="M17 7h.01"/>',tt:'<path d="M13 4v11a4 4 0 1 1-4-4M13 4c.5 3 2.500 5 6 5"/>',yt:'<rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9 5 3-5 3z"/>'};
+const socIcons=v=>{const L=links(v),a=SOC.filter(k=>L[k[0]]);return a.length?`<span class="sicons">${a.map(k=>`<a href="${attr(L[k[0]])}" target="_blank" rel="noopener noreferrer" aria-label="${k[1]}" title="${k[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SI[k[0]]}</svg></a>`).join("")}</span>`:""};
+const socials=v=>{const L=links(v),a=SOC.filter(k=>L[k[0]]);return a.length?`<div class="socs">${socIcons(v)}</div>${(S.so||{})[v]?"":'<p class="m">Sample links.</p>'}`:""};
+const socialForm=()=>`<h2>Shop links</h2><p class="m">These show on your public shop. Leave a box empty to hide it.</p><div class="panel socform">${SOC.map(k=>`<label><span><span>${k[1]}</span> <span class="m">(optional)</span></span><input id="so-${k[0]}" type="url" placeholder="https://" value="${attr(links(BIZ)[k[0]]||"")}"></label>`).join("")}<p id="soerr" role="alert"></p><button class="go" data-sos>Save links</button></div>`;
+const thread=v=>((S.m=S.m||{})[v]=S.m[v]||[]);
+const bubbles=(v,me)=>thread(v).map(m=>`<div class="msg ${m.f===me?"me":""}">${attr(m.t)}${m.at?`<small>${new Date(m.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}</small>`:""}</div>`).join("")||`<p class="m hello">${me==="c"?"Ask about dates, delivery or prices.":"No messages yet."}</p>`;
+const chatBox=(v,me)=>`<div class="chat" id="chat">${bubbles(v,me)}</div>${me==="c"?`<div class="quick">${["Is my date available?","Do you deliver?","Can I get a quote?"].map(q=>`<button class="sm" data-qm="${q}">${q}</button>`).join("")}</div>`:""}<div class="send"><input id="cm" maxlength="500" placeholder="Type a message" aria-label="Type a message"><button class="go" data-csend="${me}">Send</button></div>`;
+const chatEnd=()=>{const c=$("chat");if(c)c.scrollTop=c.scrollHeight};
+function sendMsg(me,text){const t=(text||$("cm").value).trim();if(!t)return;const v=me==="c"?shop:BIZ;thread(v).push({f:me,t,at:Date.now()});persist();$("chat").innerHTML=bubbles(v,me);if(!text)$("cm").value="";chatEnd();$("cm").focus()}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="cm"){e.preventDefault();document.querySelector("[data-csend]").click()}});
+function closeChat(back){const c=$("cp");if(!c)return;c.remove();document.body.classList.remove("chatopen");if(back!==false&&history.state&&history.state.chat)history.back()}
+function openChat(){closeChat(false);const c=document.createElement("aside");c.id="cp";c.setAttribute("role","dialog");c.setAttribute("aria-label","Chat");
+c.innerHTML=`<header><button data-chatx aria-label="Back">←</button><span class="av">${attr(shop.charAt(0))}</span><div><b>${shop}</b><span class="m">Replies appear here</span></div></header>${chatBox(shop,"c")}`;
+document.body.appendChild(c);document.body.classList.add("chatopen");if(!(history.state&&history.state.chat))history.pushState({chat:1},"");chatEnd();if(matchMedia("(min-width:701px)").matches)$("cm").focus()}
+addEventListener("popstate",()=>closeChat(false));
+addEventListener("keydown",e=>{if(e.key==="Escape")closeChat()});
 function shopPage(){
 const L=S.l.map((x,i)=>[x,i]).filter(a=>a[0].v===shop&&a[0].on),R=S.r.filter(x=>x.v===shop).sort((a,b)=>a.d<b.d?1:-1),v=vr(shop),P=L.map(a=>a[0].p),cs=[...new Set(L.map(a=>a[0].l))],ct=[...new Set(L.map(a=>a[0].c))],f=L[0]?L[0][0]:{c:"Places",k:"hall"};
-return `<button class="sm" data-go="browse">Back to browse</button><header class="shophead ${f.c}"><span class="ic big">${ic(f.k)}</span><div><h1>${shop}</h1><p>${v.n?`<span class="stars">★</span> ${v.a.toFixed(1)} from ${v.n} review${v.n===1?"":"s"}`:"No reviews yet"}</p><p class="m">${cs.join(", ")}</p></div></header><div class="kpis">${kpi(L.length,"Listings")}${kpi(P.length?peso(Math.min(...P))+" to "+peso(Math.max(...P)):"None","Price range")}${kpi(ct.join(", ")||"None","Offers")}</div><h3 class="sec">All listings</h3><div class="grid">${L.map(a=>card(a[0],a[1])).join("")||"<p>No active listings.</p>"}</div><h3 class="sec">Reviews</h3><div class="revs"><div class="sum panel"><b class="big">${v.n?v.a.toFixed(1):"New"}</b><span class="stars">${stars(Math.round(v.a))}</span><span class="m">${v.n} reviews</span>${[5,4,3,2,1].map(s=>`<div class="bar"><span>${s} stars</span><i style="width:${v.n?R.filter(x=>x.s===s).length/v.n*100:0}%"></i><b>${R.filter(x=>x.s===s).length}</b></div>`).join("")}<button class="go" data-wr>Write a review</button></div><div>${R.map(reviewRow).join("")||'<p class="m">No reviews yet. Be the first to write one.</p>'}</div></div>`}
+return `<button class="sm" data-go="browse">Back to browse</button><header class="shoptop"><h1>${shop}</h1><p>${v.n?`<span class="stars">★</span> ${v.a.toFixed(1)} from ${v.n} review${v.n===1?"":"s"}`:"No reviews yet"}</p><p class="m">${ct.join(", ")}</p><p class="m">${cs.join(", ")}</p><div class="bar2"><button class="go" data-chat>Chat with shop</button>${socials(shop)}</div></header><h3 class="sec" id="shoplist">All listings</h3><input type="search" class="find" data-find="s" placeholder="Search this shop" aria-label="Search this shop"><p class="m nores" hidden>No matches. Try another word.</p><div class="grid shopgrid">${L.map(a=>card(a[0],a[1])).join("")||"<p>No active listings.</p>"}</div><h3 class="sec">Reviews</h3><div class="revs"><div class="sum panel"><b class="big">${v.n?v.a.toFixed(1):"New"}</b><span class="stars">${stars(Math.round(v.a))}</span><span class="m">${v.n} reviews</span>${[5,4,3,2,1].map(s=>`<div class="bar"><span>${s} stars</span><i style="width:${v.n?R.filter(x=>x.s===s).length/v.n*100:0}%"></i><b>${R.filter(x=>x.s===s).length}</b></div>`).join("")}<button class="go" data-wr>Write a review</button></div><div>${R.map(reviewRow).join("")||'<p class="m">No reviews yet. Be the first to write one.</p>'}</div></div>`}
 function bizDash(){
 const L=S.l.map((x,i)=>[x,i]).filter(a=>a[0].v===BIZ),ids=L.map(a=>a[1]),bs=S.b.filter(b=>ids.includes(b.l)).sort((a,b)=>(a.st==="pending"?0:1)-(b.st==="pending"?0:1)||(a.d<b.d?-1:1));
 const cf=bs.filter(b=>b.st==="confirmed"),pd=bs.filter(b=>b.st==="pending"),by=L.map(a=>[a[0],cf.filter(b=>b.l===a[1]).length*a[0].p]),top=Math.max(1,...by.map(a=>a[1])),earn=by.reduce((s,a)=>s+a[1],0),v=vr(BIZ),R=S.r.filter(x=>x.v===BIZ).sort((a,b)=>a.d<b.d?1:-1);
@@ -476,10 +568,18 @@ const rate1=v.n?v.a.toFixed(1)+" ★":"New";let c;
 if(bsec==="overview")c=`<h2>Overview</h2><div class="kpis">${kpi(pd.length,"New requests")}${kpi(cf.length,"Confirmed bookings")}${kpi(peso(earn),"Confirmed earnings")}${kpi(rate1,"Shop rating")}</div><h3 class="sec">Needs your reply</h3><div class="panel">${pd.slice(0,3).map(rr).join("")||'<p class="m empty">You are all caught up.</p>'}</div><h3 class="sec">Coming up</h3><div class="panel">${cf.filter(b=>b.d>=today).sort((a,b)=>a.d<b.d?-1:1).slice(0,3).map(rr).join("")||'<p class="m empty">Nothing coming up.</p>'}</div>`;
 else if(bsec==="requests"){const rows=bs.filter(b=>tab==="all"||(tab==="closed"?b.st==="declined"||b.st==="cancelled":b.st===tab));c=`<h2>Booking requests</h2><div class="row">${[["all","All"],["pending","Pending"],["confirmed","Confirmed"],["closed","Closed"]].map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?"on":""}">${t[1]}</button>`).join("")}</div><div class="panel">${rows.map(rr).join("")||'<p class="m empty">No booking requests yet.</p>'}</div>`}
 else if(bsec==="listings")c=`<h2>Listings</h2><p class="m">Free plan: ${L.length} of 5 listings used.</p><div class="panel">${L.map(a=>{const x=a[0],i=a[1];return `<div class="brow"><span class="ic">${ic(x.k)}</span><div><b>${x.n}</b><div class="m">${x.l}, ${star(x)}</div></div><div class="end"><b>${peso(x.p)}</b><div class="m">per ${x.u}</div></div><div class="acts"><span class="pill ${x.on?"confirmed":"paused"}">${x.on?"Active":"Paused"}</span><button class="sm" data-ep="${i}">Edit price</button><button class="sm" data-tg="${i}">${x.on?"Pause":"Resume"}</button></div></div>`}).join("")}</div><p class="row"><button class="go" data-al>Add listing</button></p>`;
+else if(bsec==="chat")c=`<h2>Messages</h2><div class="panel socform">${chatBox(BIZ,"b")}</div>`;
+else if(bsec==="links")c=socialForm();
 else if(bsec==="reviews")c=`<h2>Reviews</h2><div class="kpis">${kpi(rate1,"Shop rating")}${kpi(v.n,"Total reviews")}</div><div class="panel">${R.map(reviewRow).join("")||'<p class="m empty">No reviews yet.</p>'}</div>`;
 else c=`<h2>Earnings</h2><div class="kpis">${kpi(peso(earn),"Confirmed earnings")}${kpi(peso(pd.reduce((s,b)=>s+S.l[b.l].p,0)),"Waiting for approval")}</div><h3 class="sec">Earnings by listing</h3><div class="panel">${by.map(a=>`<div class="bar"><span>${a[0].n}</span><i style="width:${Math.round(a[1]/top*100)}%"></i><b>${peso(a[1])}</b></div>`).join("")}</div>`;
 return `<div class="dash"><aside class="side"><div class="who"><span class="ic">${ic("tent")}</span><div><b>${BIZ}</b><div class="m">Business dashboard</div></div></div><div class="sidenav">${BS.map(s=>`<button data-bs="${s[0]}" class="${s[0]===bsec?"on":""}"><span><i class="gi">${ic(s[2])}</i>${s[1]}</span>${s[0]==="requests"&&pd.length?`<i class="badge">${pd.length}</i>`:""}</button>`).join("")}</div><div class="sidefoot"><button data-shop="${BIZ}">View public shop</button><button data-sw>View as client</button><button data-out>Sign out</button></div></aside><section class="dmain">${c}</section></div>`}
+const fq={p:"",s:""};
+function find(){document.querySelectorAll("[data-find]").forEach(i=>{const k=i.dataset.find,w=fq[k].toLowerCase().split(/\s+/).filter(Boolean);if(i.value!==fq[k])i.value=fq[k];
+const items=[...document.querySelectorAll(k==="p"?".stall":".shopgrid .card")];let n=0;items.forEach(el=>{const t=(el.dataset.k||[...el.querySelectorAll(".hd b,.info p.m")].map(e=>e.textContent).join(" ")).toLowerCase(),ok=w.every(x=>t.includes(x));el.hidden=!ok;if(ok)n++});
+i.nextElementSibling.hidden=n>0||!w.length})}
+document.addEventListener("input",e=>{const k=e.target.dataset.find;if(!k)return;fq[k]=e.target.value;find();if(k==="p")document.querySelector(".track").scrollLeft=0});
 function draw(){
+if(view!=="shop")closeChat(false);
 if(view==="dash"&&!user)view="home";
 navs();$("acct").innerHTML=user?'<button data-go="dash">Dashboard</button>':'<button data-signin>Sign in</button>';
 if(view==="home")app.innerHTML=homePage();
@@ -491,12 +591,18 @@ const sav=view==='browse'&&cat==='Saved';$("tabs").innerHTML=[["home","Explore",
 document.body.classList.toggle("notabs",view==="item");document.body.dataset.v=view;
 document.querySelectorAll("nav [data-go]").forEach(b=>b.classList.toggle("cur",b.dataset.go===view));
 const k=view+bsec+shop+item;if(k!==lk){lk=k;app.classList.remove("in");void app.offsetWidth;app.classList.add("in")}
-if($("q"))$("q").value=q}
+if($("q"))$("q").value=q;find()}
 let tt,lk="";const toast=m=>{let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.className="show";clearTimeout(tt);tt=setTimeout(()=>t.className="",2600)};
 const show=h=>{dlg.innerHTML=h+'<button data-x>Close</button>';if(!dlg.open)dlg.showModal()};
 const signin=()=>show(`<h3>Sign in to Eventa</h3><p class="m">Optional. It keeps your bookings in one list. No password needed.</p><div class="seg">${[["client","I’m booking"],["business","I’m a business"]].map(r=>`<button data-role="${r[0]}" class="${r[0]===pr?"on":""}">${r[1]}</button>`).join("")}</div>${["Google","Facebook","Apple"].map(p=>`<button data-p="${p}">Continue with ${p}</button>`).join("")}<p class="m">Demo: no real account is connected.</p>`);
-document.addEventListener("click",e=>{const b=e.target.closest("button,[data-go],[data-item]");if(!b)return;const d=b.dataset;
+document.addEventListener("click",e=>{if(e.target.closest("a[href]"))return;const b=e.target.closest("button,[data-go],[data-item],[data-shop]");if(!b)return;const d=b.dataset;
+if(d.jump){$(d.jump).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}
+if("chat" in d){openChat();return}
+if("chatx" in d){closeChat();return}
+if(d.csend){sendMsg(d.csend);return}
+if(d.qm){sendMsg("c",b.textContent);return}
 if(d.pc){pcat=d.pc;draw()}
+if(d.slide){const t=b.closest(".slider").firstChild;t.scrollBy({left:d.slide*t.clientWidth*.85,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 else if("demo" in d)toast("This link is a demo placeholder.")
 else if("top" in d)scrollTo({top:0,behavior:"smooth"})
 else if(d.item){item=+d.item;shop=S.l[item].v;view="item";draw();scrollTo(0,0)}
@@ -506,7 +612,7 @@ else if("fd" in d)openF()
 else if("clearq" in d){q="";draw()}
 else if(d.fav){const i=+d.fav,k=S.f.indexOf(i);k<0?S.f.push(i):S.f.splice(k,1);persist();toast(k<0?"Saved to your list":"Removed from saved");view==="browse"?upd():draw()}
 else if(d.qc){loc=d.qc;cat="All";q="";view="browse";draw();scrollTo(0,0)}
-else if(d.shop){shop=d.shop;view="shop";draw();scrollTo(0,0)}
+else if(d.shop){closeChat(false);fq.s="";shop=d.shop;view="shop";draw();scrollTo(0,0)}
 else if(d.bs){bsec=d.bs;tab="all";draw();scrollTo(0,0)}
 else if("wr" in d){if(!user){pr="client";signin();return}show(`<h3>Review ${shop}</h3><label>Rating<select id="rs">${[5,4,3,2,1].map(s=>`<option value="${s}">${stars(s)}</option>`).join("")}</select></label><label>Your review<textarea id="rv" rows="4"></textarea></label><p id="err" role="alert"></p><button class="go" data-sr>Post review</button>`)}
 else if("sr" in d){const t=$("rv").value.trim();if(t.length<5){$("err").textContent="Write at least 5 characters.";return}S.r.push({v:shop,n:"Demo User",s:+$("rs").value,t:esc(t),d:today});persist();dlg.close();draw();toast("Review posted")}
@@ -522,6 +628,7 @@ else if("out" in d){user="";role="client";view="home";draw();scrollTo(0,0)}
 else if("sw" in d){role=role==="business"?"client":"business";draw();scrollTo(0,0)}
 else if(d.cx){const x=S.b.find(y=>y.id==d.cx);if(x){x.st="cancelled";persist();toast("Booking cancelled")}draw()}
 else if(d.ap||d.dc){const x=S.b.find(y=>y.id==(d.ap||d.dc));if(x){x.st=d.ap?"confirmed":"declined";if(d.ap)S.b.forEach(y=>{if(y!==x&&y.l===x.l&&y.d===x.d&&y.st==="pending")y.st="declined"});persist();toast(d.ap?"Booking approved":"Booking declined")}draw()}
+else if("sos" in d){const o={};for(const[k,n]of SOC){const u=cleanUrl($("so-"+k).value);if(u===null){$("soerr").textContent="Enter a valid web address for "+n+".";return}o[k]=u}(S.so=S.so||{})[BIZ]=o;persist();draw();toast("Links saved")}
 else if(d.tg){const x=S.l[d.tg];x.on=x.on?0:1;persist();draw();toast(x.on?"Listing resumed":"Listing paused")}
 else if(d.ep){curI=+d.ep;const x=S.l[curI];show(`<h3>Edit price</h3><p class="m">${x.n}, per ${x.u}</p><label>Price in pesos<input id="np" type="number" min="100" step="100" value="${x.p}"></label><p id="err" role="alert"></p><button class="go" data-sp="${curI}">Save price</button>`)}
 else if(d.sp){const v=+$("np").value;if(!(v>=100)){$("err").textContent="Enter a price of at least ₱100.";return}S.l[d.sp].p=v;persist();dlg.close();draw();toast("Price updated")}
@@ -569,6 +676,29 @@ events booked|event na na-book
 average rating|average na rating
 Sample figures for this demo.|Halimbawang numero para sa demo.
 Our partners|Mga partner namin
+Visit shop|Bisitahin ang tindahan
+Search partners, services or city|Maghanap ng partner, serbisyo o lungsod
+Search this shop|Maghanap sa shop na ito
+No matches. Try another word.|Walang tumugma. Subukan ang ibang salita.
+(optional)|(opsyonal)
+Starting price|Panimulang presyo
+See listings|Tingnan ang mga listing
+Read reviews|Basahin ang mga review
+Chat with shop|I-chat ang shop
+Messages|Mga mensahe
+No messages yet.|Wala pang mensahe.
+Type a message|Mag-type ng mensahe
+Send|Ipadala
+Is my date available?|Bakante ba ang petsa ko?
+Do you deliver?|Nagde-deliver ba kayo?
+Can I get a quote?|Puwede bang humingi ng quote?
+Replies appear here|Dito lalabas ang sagot
+Ask about dates, delivery or prices.|Magtanong tungkol sa petsa, delivery o presyo.
+Shop links|Mga link ng shop
+Save links|I-save ang mga link
+Links saved|Na-save ang mga link
+Sample links.|Halimbawang mga link.
+These show on your public shop. Leave a box empty to hide it.|Lalabas ito sa public shop mo. Iwanang blangko para itago.
 Fictional partner names.|Kathang-isip na mga pangalan.
 Browse rentals|Mga puwedeng rentahan
 All|Lahat
